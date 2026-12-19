@@ -2,7 +2,7 @@
 // Site footer. Links live in src/data/site.js.
 import { NAV, COMPANY_LINKS, SITE } from '../data/site.js';
 interface Props { tagline?: string }
-const { tagline = 'Walk slow, go far.' } = Astro.props;
+const { tagline } = Astro.props; // pages can override; default is the brand tagline link
 const year = new Date().getFullYear();
 ---
 <footer>
@@ -36,6 +36,8 @@ const year = new Date().getFullYear();
   <div class="footer-bottom">
     <p>© Discover Parbat {year}. All rights reserved.</p>
     <p class="footer-credit"><span class="footer-credit-label">Developed by</span> <a href="https://anc.com.np" target="_blank" rel="noopener">Aseem &amp; Consulting</a></p>
-    <p class="footer-tagline">{tagline}</p>
+    {tagline
+      ? <p class="footer-tagline">{tagline}</p>
+      : <p class="footer-tagline"><a href="/about#every-step-stays-local">Every step stays local <span aria-hidden="true">→</span></a></p>}
   </div>
 </footer>
